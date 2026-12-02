@@ -19,6 +19,7 @@ jobs:
         run: |
           sed -n '195,235p' NotchIsland/app/src/main/java/com/notchisland/MainActivity.kt
           grep -R -n "recompute" NotchIsland/app/src/main/java || true
+          sed -n '1,260p' NotchIsland/app/src/main/java/com/notchisland/BtMonitor.kt
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
