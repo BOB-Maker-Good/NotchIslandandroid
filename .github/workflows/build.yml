@@ -12,9 +12,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Verify uploaded ZIP
-        run: unzip -t "NotchIsland (1).zip"
+        run: unzip -t "NotchIslandfinal.zip"
       - name: Extract Android project
-        run: unzip -o "NotchIsland (1).zip" -d .
+        run: unzip -o "NotchIslandfinal.zip" -d .
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -30,6 +30,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NotchIsland-v2.0-debug-apk
+          name: NotchIsland-final-debug-apk
           path: NotchIsland/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
