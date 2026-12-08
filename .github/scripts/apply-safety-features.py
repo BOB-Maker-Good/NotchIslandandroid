@@ -114,7 +114,7 @@ edit("Island.kt",
                     key = "call-ended-glitch",
                     icon = null,
                     title = "C0NN3CT10N L0ST",
-                    text = "Call ended · connection interrupted",
+                    text = "Call ended Â· connection interrupted",
                     buttons = listOf(Btn("Dismiss", 0xFF4D8DFF.toInt(), 0) {}),
                     holdMs = 0L
                 )
@@ -140,20 +140,8 @@ edit("Island.kt",
     }
 
     private fun onSwipeDown() {
-        if (mode != Mode.SMALL) return
-        card = Card(
-            key = "island-expanded",
-            icon = null,
-            title = "Notch Island",
-            text = "Quick safety actions",
-            buttons = listOf(
-                Btn("Share location", 0xFF3478F6.toInt(), 0) { launchSafety("location") },
-                Btn("Fake incoming call", 0xFF30B566.toInt(), 0) { launchSafety("fake_call") },
-                Btn("Close", 0xFF555555.toInt(), 0) {}
-            ),
-            holdMs = 0L
-        )
-        render()
+        // A downward drag is an alternate way to perform the Island's ordinary tap action.
+        root.onTap?.invoke()
     }
 
     private fun onSwipeUp() {
@@ -268,4 +256,4 @@ if 'android:name=".GlitchActivity"' not in m:
     m = m.replace(anchor, activity + anchor, 1)
     manifest.write_text(m, encoding="utf-8")
 
-print("Added triple-tap call shortcut with a self-moving, manually adjustable visual-only 0–100 glitch slider.")
+print("Added triple-tap call shortcut with a self-moving, manually adjustable visual-only 0â100 glitch slider.")
