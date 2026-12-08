@@ -2,6 +2,7 @@ name: Export Notch Island source
 on:
   push:
     branches: [sports-score-ui]
+  workflow_dispatch:
 jobs:
   export:
     runs-on: ubuntu-latest
