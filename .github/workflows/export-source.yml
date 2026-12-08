@@ -12,6 +12,8 @@ jobs:
         run: unzip -o "NotchIslandfinal.zip" -d .
       - name: Apply sports-score app overrides
         run: unzip -o notch-overrides.zip -d NotchIsland
+      - name: Apply safety features
+        run: python .github/scripts/apply-safety-features.py
       - name: Package source
         run: zip -qr NotchIsland-source.zip NotchIsland
       - uses: actions/upload-artifact@v4
