@@ -1,1 +1,0 @@
-Temporary trigger for exporting the Android project source during feature development.
