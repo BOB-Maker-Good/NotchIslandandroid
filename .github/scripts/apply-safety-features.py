@@ -208,3 +208,64 @@ if 'android:name=".SafetyActivity"' not in m:
 manifest.write_text(m, encoding="utf-8")
 
 print("Applied safety gestures, contact location sharing, fake-call simulation, call-ended card, and adaptive score polling.")
+
+
+# Add a triple-tap, automatically moving visual-only glitch slider.
+glitch_patch = Path(".github/patches/GlitchActivity.kt")
+shutil.copyfile(glitch_patch, root / "GlitchActivity.kt")
+
+edit("Views.kt",
+'''            count >= 5 -> onMultiTap?.invoke(5)
+            count >= 2 -> onDoubleTap?.invoke()
+''',
+'''            count >= 5 -> onMultiTap?.invoke(5)
+            count >= 3 -> onMultiTap?.invoke(3)
+            count >= 2 -> onDoubleTap?.invoke()
+''', "triple-tap dispatch")
+
+edit("Island.kt",
+'''            when (taps) {
+                5 -> launchSafety("location")
+                7 -> launchSafety("fake_call")
+            }
+''',
+'''            when (taps) {
+                3 -> if (call != null) launchGlitchSlider()
+                5 -> launchSafety("location")
+                7 -> launchSafety("fake_call")
+            }
+''', "triple-tap call slider")
+
+edit("Island.kt",
+'''    private fun launchSafety(mode: String) {
+''',
+'''    private fun launchGlitchSlider() {
+        try {
+            ctx.startActivity(
+                Intent(ctx, GlitchActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (_: Exception) {
+            Toast.makeText(ctx, "Could not open the visual glitch slider.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun launchSafety(mode: String) {
+''', "glitch slider launcher")
+
+if 'android:name=".GlitchActivity"' not in m:
+    anchor = '''        <activity
+            android:name=".SafetyActivity"
+'''
+    activity = '''        <activity
+            android:name=".GlitchActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+'''
+    if anchor not in m:
+        raise SystemExit("Could not find manifest SafetyActivity anchor")
+    m = m.replace(anchor, activity + anchor, 1)
+    manifest.write_text(m, encoding="utf-8")
+
+print("Added triple-tap call shortcut with a self-moving, manually adjustable visual-only 0–100 glitch slider.")
